@@ -1,0 +1,209 @@
+@article{burns2022discovering,
+  title={Discovering Latent Knowledge in Language Models Without Supervision},
+  author={Burns, Collin and Ye, Haotian and Klein, Dan and Steinhardt, Jacob},
+  journal={arXiv preprint arXiv:2212.03827},
+  eprint={2212.03827},
+  archivePrefix={arXiv},
+  year={2022},
+  annote={Unsupervised contrast-consistent search recovers a truth direction in activations; anchors the claim that wrongness is linearly represented internally.}
+}
+
+@article{marks2023geometry,
+  title={The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets},
+  author={Marks, Samuel and Tegmark, Max},
+  journal={arXiv preprint arXiv:2310.06824},
+  eprint={2310.06824},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={Shows true/false statements separate along a linear direction; our wrongness direction is the same object, and we test its cross-domain stability.}
+}
+
+@article{azaria2023internal,
+  title={The Internal State of an LLM Knows When It's Lying},
+  author={Azaria, Amos and Mitchell, Tom},
+  journal={arXiv preprint arXiv:2304.13734},
+  eprint={2304.13734},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={Hidden-state probes detect statement falsehood; direct precedent for the residual-stream wrongness probe we transfer across domains.}
+}
+
+@article{li2023inference,
+  title={Inference-Time Intervention: Eliciting Truthful Answers from a Language Model},
+  author={Li, Kenneth and Patel, Oam and Vi{\'e}gas, Fernanda and Pfister, Hanspeter and Wattenberg, Martin},
+  journal={arXiv preprint arXiv:2306.03341},
+  eprint={2306.03341},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={Truthfulness is steerable along a small set of directions; motivates treating wrongness as a low-dimensional linear feature.}
+}
+
+@article{zou2023representation,
+  title={Representation Engineering: A Top-Down Approach to AI Transparency},
+  author={Zou, Andy and Phan, Long and Chen, Sarah and Campbell, James and Guo, Phillip and Ren, Richard and Pan, Alexander and Yin, Xuwang and Mazeika, Mantas and Dombrowski, Ann-Kathrin and others},
+  journal={arXiv preprint arXiv:2310.01405},
+  eprint={2310.01405},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={Frames concepts including truthfulness as readable and controllable directions; our domain-rotation result is a constraint on how stable such directions are.}
+}
+
+@article{kadavath2022language,
+  title={Language Models (Mostly) Know What They Know},
+  author={Kadavath, Saurav and Conerly, Tom and Askell, Amanda and Henighan, Tom and Drain, Dawn and Perez, Ethan and Schiefer, Nicholas and Hatfield-Dodds, Zac and DasSarma, Nova and Tran-Johnson, Eli and others},
+  journal={arXiv preprint arXiv:2207.05221},
+  eprint={2207.05221},
+  archivePrefix={arXiv},
+  year={2022},
+  annote={Models carry calibrated self-knowledge of correctness; the behavioral analogue of the internal wrongness signal we probe.}
+}
+
+@article{manakul2023selfcheckgpt,
+  title={SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models},
+  author={Manakul, Potsawee and Liusie, Adian and Gales, Mark JF},
+  journal={arXiv preprint arXiv:2303.08896},
+  eprint={2303.08896},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={Output-level hallucination detection; contrasts with our finding that the internal signal is more domain-general than the readout suggests.}
+}
+
+@article{park2023linear,
+  title={The Linear Representation Hypothesis and the Geometry of Large Language Models},
+  author={Park, Kiho and Choe, Yo Joong and Veitch, Victor},
+  journal={arXiv preprint arXiv:2311.03658},
+  eprint={2311.03658},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={Formalizes linear feature directions and the metric in which they live; grounds our use of cosine and orthogonal maps over difference-of-means directions.}
+}
+
+@article{gurnee2023language,
+  title={Language Models Represent Space and Time},
+  author={Gurnee, Wes and Tegmark, Max},
+  journal={arXiv preprint arXiv:2310.02207},
+  eprint={2310.02207},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={Evidence for linear world-feature directions across content domains; supports comparing wrongness directions across fact domains.}
+}
+
+@article{tigges2023linear,
+  title={Linear Representations of Sentiment in Large Language Models},
+  author={Tigges, Curt and Hollinsworth, Oskar John and Geiger, Atticus and Nanda, Neel},
+  journal={arXiv preprint arXiv:2310.15154},
+  eprint={2310.15154},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={A linear feature direction that generalizes across contexts; a positive counterpoint to the domain-rotation we observe for wrongness.}
+}
+
+@article{smith2017offline,
+  title={Offline bilingual word vectors, orthogonal transformations and the inverted softmax},
+  author={Smith, Samuel L and Turban, David HP and Hamblin, Steven and Hammerla, Nils Y},
+  journal={arXiv preprint arXiv:1702.03859},
+  eprint={1702.03859},
+  archivePrefix={arXiv},
+  year={2017},
+  annote={Establishes that orthogonal Procrustes is the right map between linearly comparable embedding spaces; the methodological backbone of our alignment.}
+}
+
+@article{conneau2017word,
+  title={Word Translation Without Parallel Data},
+  author={Conneau, Alexis and Lample, Guillaume and Ranzato, Marc'Aurelio and Denoyer, Ludovic and J{\'e}gou, Herv{\'e}},
+  journal={arXiv preprint arXiv:1710.04087},
+  eprint={1710.04087},
+  archivePrefix={arXiv},
+  year={2017},
+  annote={Aligns two embedding spaces with an orthogonal map and a small seed dictionary; our class-centroid anchors play the seed-dictionary role.}
+}
+
+@article{mikolov2013exploiting,
+  title={Exploiting Similarities among Languages for Machine Translation},
+  author={Mikolov, Tomas and Le, Quoc V and Sutskever, Ilya},
+  journal={arXiv preprint arXiv:1309.4168},
+  eprint={1309.4168},
+  archivePrefix={arXiv},
+  year={2013},
+  annote={The original linear-map-between-representation-spaces result; the conceptual ancestor of cross-domain probe transfer by a learned transform.}
+}
+
+@article{kornblith2019similarity,
+  title={Similarity of Neural Network Representations Revisited},
+  author={Kornblith, Simon and Norouzi, Mohammad and Lee, Honglak and Hinton, Geoffrey},
+  journal={arXiv preprint arXiv:1905.00414},
+  eprint={1905.00414},
+  archivePrefix={arXiv},
+  year={2019},
+  annote={CKA and the question of representation similarity up to invertible or orthogonal transforms; frames why orthogonal-only recovery is a meaningful claim.}
+}
+
+@article{moschella2022relative,
+  title={Relative representations enable zero-shot latent space communication},
+  author={Moschella, Luca and Maiorca, Valentino and Fumero, Marco and Norelli, Antonio and Locatello, Francesco and Rodol{\`a}, Emanuele},
+  journal={arXiv preprint arXiv:2209.15430},
+  eprint={2209.15430},
+  archivePrefix={arXiv},
+  year={2022},
+  annote={Different representation spaces relate by near-isometries; predicts that wrongness subspaces should align up to rotation, which we test directly.}
+}
+
+@article{huh2024platonic,
+  title={The Platonic Representation Hypothesis},
+  author={Huh, Minyoung and Cheung, Brian and Wang, Tongzhou and Isola, Phillip},
+  journal={arXiv preprint arXiv:2405.07987},
+  eprint={2405.07987},
+  archivePrefix={arXiv},
+  year={2024},
+  annote={Argues representations converge across models and modalities; our cross-domain rotation result is a within-model analogue of representational convergence.}
+}
+
+@article{turpin2023language,
+  title={Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting},
+  author={Turpin, Miles and Michael, Julian and Perez, Ethan and Bowman, Samuel R},
+  journal={arXiv preprint arXiv:2305.04388},
+  eprint={2305.04388},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={Stated reasoning can diverge from internal computation; motivates reading wrongness from activations rather than from outputs.}
+}
+
+@article{lanham2023measuring,
+  title={Measuring Faithfulness in Chain-of-Thought Reasoning},
+  author={Lanham, Tamera and Chen, Anna and Radhakrishnan, Ansh and Steiner, Benoit and Denison, Carson and Hernandez, Danny and Li, Dustin and Durmus, Esin and Hubinger, Evan and Kernion, Jackson and others},
+  journal={arXiv preprint arXiv:2307.13702},
+  eprint={2307.13702},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={Quantifies the internal-vs-verbalized gap; the safety motivation for probe-based error detection that our transfer result bears on.}
+}
+
+@article{belrose2023eliciting,
+  title={Eliciting Latent Predictions from Transformers with the Tuned Lens},
+  author={Belrose, Nora and Furman, Zach and Smith, Logan and Halawi, Danny and Ostrovsky, Igor and McKinney, Lev and Biderman, Stella and Steinhardt, Jacob},
+  journal={arXiv preprint arXiv:2303.08112},
+  eprint={2303.08112},
+  archivePrefix={arXiv},
+  year={2023},
+  annote={Layerwise readout of latent content via learned affine maps; precedent for examining where in depth a signal becomes linearly available.}
+}
+
+@article{qwen2024technical,
+  title={Qwen2.5 Technical Report},
+  author={Yang, An and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and Zheng, Bo and Yu, Bowen and Li, Chengyuan and Liu, Dayiheng and Huang, Fei and Wei, Haoran and others},
+  journal={arXiv preprint arXiv:2412.15115},
+  eprint={2412.15115},
+  archivePrefix={arXiv},
+  year={2024},
+  annote={Model card for Qwen2.5-7B-Instruct, the model carrying the documented token-level transfer collapse we re-examine internally.}
+}
+
+@article{llama2024herd,
+  title={The Llama 3 Herd of Models},
+  author={Dubey, Abhimanyu and Jauhri, Abhinav and Pandey, Abhinav and Kadian, Abhishek and Al-Dahle, Ahmad and Letman, Aiesha and Mathur, Akhil and Schelten, Alan and Yang, Amy and Fan, Angela and others},
+  journal={arXiv preprint arXiv:2407.21783},
+  eprint={2407.21783},
+  archivePrefix={arXiv},
+  year={2024},
+  annote={Model card for Llama-3.1-8B-Instruct, our second model and the no-collapse control from the sibling study.}
+}

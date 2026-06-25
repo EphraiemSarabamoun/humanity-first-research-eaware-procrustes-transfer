@@ -1,0 +1,211 @@
+{
+ "plain": "This project asks whether a language model has an internal this statement is wrong signal that works across different topics. An earlier result found that a wrongness detector trained on arithmetic mistakes failed when tested on geography mistakes, but that test read the models word-level output. Here we read the models internal activations instead, on two open models over four topic areas. The main finding is that internally the detector transfers fine across topics, so the earlier failure was mostly about where the signal was read, not about the model lacking a shared signal. A secondary and weaker idea, that the leftover mismatch is just a rotation we can undo, is only loosely supported and we say so plainly. Approve publishes this as a short, honest paper led by the strong finding; Reject shelves it.",
+ "cost": {
+  "api_equivalent_usd": 13.7065,
+  "sessions": [
+   {
+    "label": "research-prime-driver",
+    "host": "local",
+    "transcript": "/tmp/research-prime-driver.jsonl",
+    "messages": 92,
+    "usd": 13.7065
+   }
+  ]
+ },
+ "paper_title": "The Error-Awareness Transfer Collapse Is Largely a Readout Artifact: Internal Wrongness Directions Across Domains in Instruction-Tuned LLMs",
+ "headline_claim": "In Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, an arithmetic-trained residual-stream wrongness probe transfers to capital-city statements at AUC 0.88 and 0.98 with no alignment, far above the documented token-level collapse, so the cross-domain error-awareness collapse is largely an output-readout artifact rather than an internal representational divergence. Cross-domain wrongness directions are near-orthogonal yet orthogonally realignable, but that rotation result is supervised and tested on near-saturated targets, so it is reported as suggestive only.",
+ "weakest_part": "The rotation half of the story is partly circular and I do not defend it hard. The orthogonal Procrustes map is fit per domain pair using held-out target labels, and the cosine alignment evidence (cos_proc ~0.99) is close to the quantity that fit maximizes, so it is a consistency check, not independent support. The headline recovery is measured on capitals, which is near-perfectly separable, where a fitted orthogonal map in a self-chosen 30-dim space can reach ceiling without recovering a genuinely shared direction; on the non-saturated arithmetic target recovery is only partial (0.74-0.82). The decisive control I did not run is showing the rotation recovers signal that full-space raw transfer cannot, on a non-saturated target, without target-label leakage, plus a single shared (not per-pair) rotation and a synthetic-source null. The robust, non-circular contribution is the readout-artifact finding (full-space transfer 0.88-0.98), which needs no alignment, and the paper now leads with it. The automated reviewer panel independently lean-rejected the original rotation framing for exactly these reasons; the paper was reframed in response.",
+ "gate_report": {
+  "project_dir": "/home/ephra/projects/eaware-procrustes-transfer",
+  "generated_at": "2026-06-24T15:53:43+00:00",
+  "checks": [
+   {
+    "name": "artifacts",
+    "status": "warn",
+    "detail": "required present; recommended absent: analysis_points.csv, analysis_tests.csv"
+   },
+   {
+    "name": "metric_consistency",
+    "status": "warn",
+    "detail": "[generic parser] all primary values traced; p/CI values not all found (papers round or omit them): ci_bound[6].ci=0.539 not in paper.md; ci_bound[7].ci=0.7227 not in paper.md; ci_bound[14].ci=0.7955 not in paper.md"
+   },
+   {
+    "name": "recompute",
+    "status": "pass",
+    "detail": "recompute.py output is identical to analysis_summary.txt (whitespace-normalized) \u2014 every number independently reproduced"
+   },
+   {
+    "name": "csv_traceability",
+    "status": "pass",
+    "detail": "13 metric(s) trace to 2 documented data file(s) with complete sidecars"
+   },
+   {
+    "name": "eval_order",
+    "status": "pass",
+    "detail": "eval_order present and filled in: eval_points.jsonl"
+   },
+   {
+    "name": "citations",
+    "status": "pass",
+    "detail": "21/21 eprints resolve, titles match"
+   },
+   {
+    "name": "reference_count",
+    "status": "pass",
+    "detail": "21 references (distinct keys cited in the draft and present in the bib)"
+   },
+   {
+    "name": "device_scrub",
+    "status": "pass",
+    "detail": "no fleet device names in paper.md/paper.tex"
+   },
+   {
+    "name": "figures",
+    "status": "pass",
+    "detail": "5 figures referenced in paper.md, all on disk with CSV + description sidecars"
+   },
+   {
+    "name": "tex_compiles",
+    "status": "skipped",
+    "detail": "no drafts/paper.tex"
+   },
+   {
+    "name": "style",
+    "status": "pass",
+    "detail": "no em dashes, double hyphens, or bullets"
+   }
+  ],
+  "overall": "pass",
+  "not_checked": [
+   "statistical methodology (test choice, assumptions, multiple comparisons)",
+   "claim/evidence fit \u2014 whether the prose claims more than the numbers support",
+   "novelty against the literature",
+   "code correctness beyond the recompute hook"
+  ]
+ },
+ "reviewer_panel": {
+  "project_dir": "/home/ephra/projects/eaware-procrustes-transfer",
+  "draft": "drafts/paper.md",
+  "generated_at": "2026-06-24T15:50:40+00:00",
+  "cli": "claudius",
+  "model": "cli-default",
+  "prompt_version": "b8ba148a6536",
+  "advisory": true,
+  "passes": [
+   {
+    "lens": "design_validity",
+    "ok": true,
+    "overall_verdict": "Lean reject: the headline 'rotation recovers a shared wrongness subspace' is mostly an artifact of fitting a per-pair orthogonal map with target-class anchors and reporting the very quantity that fit makes near-tautological; the one control that would settle it (a single shared rotation, or a synthetic-source null) is missing.",
+    "n_findings": 4
+   },
+   {
+    "lens": "measurement",
+    "ok": true,
+    "overall_verdict": "Lean reject as written: the headline geometric evidence (cosine alignment) is circular and the recovery claim rides on a perfectly saturated target; the single most important fix is to stop treating cos_proc ~0.99 as independent evidence and to re-run recovery on a non-separable target where the result is not near-guaranteed.",
+    "n_findings": 4
+   },
+   {
+    "lens": "claims",
+    "ok": true,
+    "overall_verdict": "I would not fight for acceptance as written: the headline 'collapse is a rotation' result is built in a 30-dim space the authors compressed themselves and the supervised Procrustes map shows a signature of relearning the target rather than recovering a shared direction; the most necessary fix is showing the rotation recovers signal that full-space raw transfer cannot, without target-label leakage.",
+    "n_findings": 4
+   }
+  ],
+  "findings": [
+   {
+    "lens": "design_validity",
+    "severity": "high",
+    "claim_attacked": "a single degrees-of-freedom-limited orthogonal rotation, fit by Procrustes on a held-out target split, aligns them to cosine approximately 0.99 and recovers near-ceiling cross-domain transfer ... A single orthogonal transform turns near-orthogonal directions into near-parallel ones, which is exactly the prediction of a shared-but-rotated wrongness subspace.",
+    "why": "The rotation R is fit, per source-target pair, on class-centroid anchors (300 correct + 300 incorrect bootstrap centroids in source and in the target fit-split). The dominant variation in that anchor set is the correct-vs-incorrect centroid axis, i.e. each domain's difference-of-means direction. So R is fit explicitly to map the source class axis onto the target class axis, and then cos_proc (cosine of source diff-of-means rotated by R against target diff-of-means) and proc_auc (source probe = source class axis, applied to target after rotation) are near-determined by that fit, not discovered. Worse, in R^30 any two non-degenerate unit vectors are related by SOME orthogonal map, so 'cosine rises from ~0.0 to ~0.99 after rotation' (Figure 5; figure_geometry.csv cos_proc 0.96-0.997 for every pair, including cos_raw = -0.002 -> cos_proc 0.997 for arithmetic->capitals) is a mathematical necessity of fitting a per-pair rotation, carrying essentially zero evidential content about a *shared* subspace. The random-rotation null does not control for this because random rotations use no target labels; it tests a different, weaker hypothesis. The acknowledgment that the map 'is supervised' does not cover this: the flaw is not that labels are used, it is that the reported statistics are the same object the fit optimizes, so they cannot discriminate 'shared rotated geometry' from 'two separately-decodable class axes that any orthogonal map can superpose.'",
+    "suggested_fix": "Run the decisive shared-geometry test: fit ONE global orthogonal R for all source domains into capitals (or all pairs) and report transfer/cosine under that single map; a genuine shared-but-rotated subspace predicts one R works for all, whereas per-pair fitting does not. Add a synthetic-source null: replace the source activations with isotropic Gaussian data carrying a planted, target-independent class axis and run the identical centroid-Procrustes pipeline; if proc_auc and cos_proc still saturate, the 'recovery' is content-free. Report the distribution of pairwise angles between the per-pair fitted Rs (consistent Rs support a shared frame; scattered Rs refute it)."
+   },
+   {
+    "lens": "design_validity",
+    "severity": "high",
+    "claim_attacked": "in the full residual stream the arithmetic-trained probe already transfers well to capitals (AUC 0.88 on Qwen, 0.98 on Llama), so the documented token-level collapse is largely a readout-frame artifact rather than an internal divergence.",
+    "why": "The 'no internal collapse' conclusion is layer-selected. The headline uses Qwen layer 25, which figure_layers.csv shows is the layer of maximum within-source decodability (within_src_auc 0.982). But raw_full_auc for the same arithmetic->capitals pair varies enormously with depth: 0.587 at layer 7, 0.893 at layer 11, 0.933 at layer 14, 0.993 at layer 17, and 0.507 (chance) at layer 21, before 0.883 at layer 25. At layer 21 the full-residual-stream probe transfers at chance, i.e. the internal representation DOES collapse there. Choosing the reporting layer by within-domain decodability is selection on an outcome-adjacent criterion, and the qualitative claim ('the internal representation does not collapse the way the token-level readout does') flips depending on that choice. The draft never reports raw_full across all layers in prose, so a reader cannot see that the supporting statistic is unstable.",
+    "suggested_fix": "Make raw_full_auc across all six layers (both models) the primary reported object, with the layer-selection rule fixed in advance and independent of any transfer outcome (e.g. always report the layer of peak within-source decodability AND the layer-mean and range). State explicitly that full-space transfer reaches chance at Qwen layer 21, and bound the 'no collapse' claim to the layers where it holds."
+   },
+   {
+    "lens": "measurement",
+    "severity": "high",
+    "claim_attacked": "After the fitted rotation the cosines rise to between 0.96 and 0.997... A single orthogonal transform turns near-orthogonal directions into near-parallel ones, which is exactly the prediction of a shared-but-rotated wrongness subspace (Figure 5, 'the clearest part of the story').",
+    "why": "cos_proc is the Procrustes objective restated, not independent evidence. R is fit to map source class-centroid anchors onto target class-centroid anchors; the difference-of-means direction is exactly (incorrect-centroid minus correct-centroid), a linear combination of those very anchors. So R that maps the anchors well necessarily maps their difference well, forcing cos_proc toward 1 regardless of anything else. The data prove the circularity: cos_proc is near-constant across all 144 rows (0.87 to 0.997, never low), and it is decoupled from actual transfer. At the Qwen headline layer 25, capitals->arithmetic has cos_proc 0.9919 but proc_auc only 0.8187; currency->arithmetic cos_proc 0.9929 but proc_auc 0.8190; language->arithmetic cos_proc 0.9918 but proc_auc 0.7441. A statistic that reads ~0.99 whether transfer succeeds (arith->cap 0.999) or stalls (lang->arith 0.744) is measuring the fit, not the geometry, so Figure 5 carries no evidentiary weight for a 'shared-but-rotated subspace.'",
+    "suggested_fix": "Report cosine alignment of a direction NOT used to fit R (e.g., difference-of-means estimated on the held-out target test split, with R fit only on the fit split), and report the across-row correlation between cos_proc and proc_auc; if it is near zero (as the cited cells suggest), state plainly that cos_proc is the optimization target and drop it as evidence. Let transfer AUC be the sole outcome."
+   },
+   {
+    "lens": "measurement",
+    "severity": "high",
+    "claim_attacked": "the fitted orthogonal rotation lifts it back to 0.999, indistinguishable from the within-capitals ceiling, for a recovery fraction of 0.998... the fitted rotation sits above that tail.",
+    "why": "The target is perfectly separable: within-capitals AUC = 0.9998-1.0000 (ceiling 1.000000, CI 1.0000-1.0000). On a perfectly separable target, almost any rotation that exposes a sliver of the separating structure can reach near-perfect AUC, so 'recovery to ~1.0' is close to guaranteed rather than surprising. The authors' own null confirms this: the random-rotation null upper bound is 0.957909 (headline) and reaches 0.971 for arith->language at layer 25 (figure_domain_matrix) - random orthogonal maps routinely hit AUC ~0.96 on this target. The proc point estimate 0.9994 therefore clears the 97.5th null percentile (0.958) only marginally; by construction fewer than 2.5% of the 200 draws exceed 0.958, giving an effective one-cell p on the order of 0.01-0.02, not the decisive separation the prose implies. The recovery fraction 0.998 is further inflated because the denominator (ceiling - raw) uses ceiling = exactly 1.0. The hedge ('the null tail is wide') is inadequate: it concedes the tail but still reports the point recovery as near-ceiling success without quantifying how little of the 0.958-to-1.0 gap is actually informative.",
+    "suggested_fix": "Replace 'sits above the tail' with an empirical exceedance p-value (count of the 200 null draws >= proc_auc) for every reported cell, and re-run the headline recovery on a target whose within-domain ceiling is non-saturated (e.g., subsample/perturb capitals to within-AUC ~0.80) so that high recovery is not pre-determined by separability. Report whether recovery survives when the target signal is not at the metric boundary."
+   },
+   {
+    "lens": "claims",
+    "severity": "high",
+    "claim_attacked": "the recovery holds even where raw transfer is below chance, the signature of a sign-flipped or rotated direction ... confirming that the failure was orientation, not absence of signal (0.9998 at Qwen layer 21)",
+    "why": "At Qwen layer 21 (figure_layers.csv) raw_pca_auc=0.0116 but raw_full_auc=0.5067, i.e. in the full 4096-dim residual stream the arithmetic probe transfers at exactly chance, not below it. A genuinely sign-flipped strong direction would invert to AUC well above 0.5 in full space (e.g. ~0.99), not sit at 0.51. So at L21 there is no detectable transferable wrongness signal even in the uncompressed space, yet the fitted orthogonal map produces 0.9998 on a target whose ceiling is 1.000. That is the exact fingerprint of the failure mode the authors claim to have excluded: a 30x30 orthogonal map fit on 600 class-centroid anchors relearning a perfectly separable target, not 'correcting orientation' of a shared direction. The 'below-chance = wrong-pointing direction' interpretation is contradicted by raw_full=0.51, and it is the strongest-sounding claim in the abstract.",
+    "suggested_fix": "For every below-chance-PCA case, report raw_full_auc alongside; restrict the 'orientation not absence' claim to cases where raw_full is itself well below 0.5 (true sign flip). Add a leakage control: refit Procrustes with target anchor labels permuted, and a fit-split-size sweep \u2014 if proc_auc stays ~1.0 at L21 (where raw_full=0.51) under shrinking anchors, the map is fitting the target, not transferring a direction."
+   },
+   {
+    "lens": "claims",
+    "severity": "high",
+    "claim_attacked": "The Error-Awareness Transfer Collapse Is a Rotation, Not a Divergence ... a single ... orthogonal rotation ... recovers near-ceiling cross-domain transfer.",
+    "why": "The documented transfer collapse is at the token-output level. The paper's own finding 1 shows it is a readout artifact needing no rotation: full-residual arith->capitals transfers at 0.883 (Qwen) and 0.977 (Llama) with zero alignment. The collapse the Procrustes rotation actually repairs is raw_pca 0.633 -> proc 0.999 (figure_main.csv), but raw_pca=0.633 is a drop from raw_full=0.883 caused entirely by the authors' compression to k=30 PCA dims. So the rotation fixes a collapse the authors manufactured, not the documented one. The title's 'collapse' and the rotation's 'collapse' are different objects, and the title quietly attributes the rotation cure to the documented phenomenon.",
+    "suggested_fix": "Either retitle to separate the two findings (token-level collapse = readout artifact; PCA-space misalignment = rotation-recoverable), or show the rotation operating on the documented collapse directly in full space. As stated, the title overclaims by conflating a self-inflicted compression loss with the prior result."
+   },
+   {
+    "lens": "design_validity",
+    "severity": "medium",
+    "claim_attacked": "In the thirty-dimensional shared space raw transfer falls to 0.633, but the fitted orthogonal rotation lifts it back to 0.999.",
+    "why": "The 0.883 -> 0.633 drop is presented as the effect of compressing to 30 dimensions, but the two numbers are computed on different populations. Per the summary and sidecar, raw_full (0.8828) is evaluated on all 360 capitals examples, while raw_pca (0.6325), proc, ceiling and the null are evaluated on the held-out 40% test split (n=144). So the comparison conflates dimensionality reduction with a change of test set (and of n: 360 vs 144). The narrative 'falls to 0.633' therefore cannot be attributed to the shared-space projection alone, and the recovery_frac denominator (ceiling - raw_pca) inherits the same population mismatch.",
+    "suggested_fix": "Evaluate raw_full on the identical 144-example held-out capitals test split used by raw_pca/proc/ceiling, and report that number as the apples-to-apples full-space baseline. Recompute recovery_frac from the matched-population raw_full so all four arms in Figure 1 are on the same population, as the caption already claims ('all four arms are evaluated on the identical held-out target test set')."
+   },
+   {
+    "lens": "design_validity",
+    "severity": "medium",
+    "claim_attacked": "the strong collapse seen in next-token features reflects the readout frame more than a divergence of the underlying representation.",
+    "why": "The central reframing ('collapse is a readout-frame artifact') is a comparison to a prior token-output study whose collapse magnitude appears nowhere in these materials. No prior token-level transfer AUC is quoted, and no token-level readout is run in THIS pipeline. So the difference being explained is unquantified, and 'readout frame' is confounded with every other thing that differs between the prior study and this one (feature location, probe, possibly preprocessing) that the prose does not hold fixed by evidence. Concluding the gap is specifically the readout requires the token-level and residual-level numbers measured under one identical pipeline; asserting it from a residual-only number plus an unquoted prior result is not a controlled comparison.",
+    "suggested_fix": "Within this exact pipeline (same prompt, same examples, same probe), extract the token-output/next-token feature the prior study used and report its arithmetic->capitals transfer AUC alongside the residual-stream 0.88. The contrast between the two readouts on identical data is what licenses 'readout-frame artifact'; report the actual delta rather than referencing 'barely transferred.'"
+   },
+   {
+    "lens": "measurement",
+    "severity": "medium",
+    "claim_attacked": "recovery is near one for most pairs, with the only soft spots being transfers into arithmetic, where the target ceiling itself is lower (about 0.97) and the recovered AUC reaches roughly 0.74 to 0.82 (Figure 3).",
+    "why": "The figure's own data (figure_domain_matrix.csv, Qwen layer 25) contradict this. Of 12 ordered pairs, recovery_frac is: arith->cap 0.998, arith->curr 0.991, arith->lang 1.000, cap->arith 0.710, cap->curr 0.981, cap->lang 0.991, curr->arith 0.488, curr->cap 0.963, curr->lang 0.824, lang->arith 0.323, lang->cap 0.631, lang->curr 0.685. Six of twelve fall below 0.85, and three of those soft spots (currency->language 0.824, language->capitals 0.631, language->currency 0.685) are NOT transfers into arithmetic, directly falsifying the stated exception. Separately, recovery_frac is a numerically degenerate metric: in curve.csv it takes values like -96.0 (L11 arith->cap), -64.6 (L7 lang->cap), -33.4 (L14 arith->cap), -12.6 (L7 cap->arith) whenever ceiling ~ raw_pca, and the sidecar concedes it is 'ill-defined and clipped in prose.' Headlining 0.998 from a statistic that is unstable across most of the table, and summarizing the matrix as 'near one for most pairs,' oversells a half-success.",
+    "suggested_fix": "Drop recovery_frac as a headline summary or report it only with the explicit blow-up cells shown; instead tabulate proc_auc and ceiling_auc per cell. Restate the Figure 3 summary with a stated threshold (e.g., 'recovery_frac >= 0.9 holds for 6 of 12 pairs') and name the genuine soft spots (all transfers into arithmetic plus language->capitals and language/currency->currency)."
+   },
+   {
+    "lens": "measurement",
+    "severity": "medium",
+    "claim_attacked": "Qwen2.5-7B-Instruct within-domain capitals (5-fold OOF) AUC-ROC = 0.9998 (95% CI 0.9991-1.0000, n=360); ... capitals ceiling AUC-ROC = 1.0000 (95% CI 1.0000-1.0000, n=144).",
+    "why": "A percentile-bootstrap CI of [1.0000, 1.0000] at four decimals is degenerate: when the test scores are perfectly separated, every bootstrap resample also yields AUC 1.0, so the interval cannot cover the sampling uncertainty and the reported precision exceeds what the procedure can deliver. This is a boundary violation of the bootstrap's regularity assumptions, the same defect flagged generally in the lens. Because the ceiling is pinned at exactly 1.0, every 'indistinguishable from the within-capitals ceiling' comparison (e.g., proc 0.9994 vs ceiling 1.000) is anchored to a saturated, uncertainty-free reference, making 'indistinguishable' uninformative. With n=144 the difference between AUC 1.000 and 0.9994 can be a single ranked-pair flip.",
+    "suggested_fix": "For saturated arms, report the actual count of misclassified/mis-ranked test points (likely 0) and a metric that does not pile at the boundary (balanced accuracy at a calibrated threshold, or test log-loss), and label the [1,1] CI as degenerate rather than as a bootstrap interval. State the minimum AUC change a single test example produces at n=144 so 'indistinguishable from ceiling' has a quantified meaning."
+   },
+   {
+    "lens": "claims",
+    "severity": "medium",
+    "claim_attacked": "recovers near-ceiling cross-domain transfer ... recovery is near one for most pairs, with the only soft spots being transfers into arithmetic ... the recovered AUC reaches roughly 0.74 to 0.82.",
+    "why": "The abstract's verb 'recovers near-ceiling' is false for a quarter of the Qwen pairs. In figure_domain_matrix.csv the into-arithmetic recovery_frac values at the headline layer are 0.710 (capitals->arith), 0.488 (currency->arith), and 0.322 (language->arith) against ceilings ~0.97 \u2014 proc_auc only 0.74-0.82. The prose hides this by switching from the paper's own headline metric (recovery_frac, touted as 0.998 for the headline pair) to recovered AUC for the soft spots, which sounds better. By the paper's own recovery_frac metric, a third of the directions recover only 32-71 percent, which is not 'near-ceiling.'",
+    "suggested_fix": "Report recovery_frac for all 12 pairs in-text, not just the favorable headline pair; qualify the abstract to 'recovers near-ceiling transfer for transfers out of arithmetic/capitals/currency/language into non-arithmetic targets, and partially (recovery 0.32-0.71) into arithmetic.'"
+   },
+   {
+    "lens": "claims",
+    "severity": "medium",
+    "claim_attacked": "the fitted rotation exceeds a random-rotation null (abstract); the fitted rotation sits above that tail.",
+    "why": "The null 97.5th percentile is 0.958 (null_hi, figure_main.csv) and the fitted Procrustes is 0.999, a margin of ~0.04 on n=144 test points. Because the target is perfectly separable (ceiling 1.000) in 30 dims, a large fraction of unfit random rotations already land near-perfect \u2014 null_hi reaches 0.958, and individual draws hit 0.92 (null_dist.csv draw 14). So a supervised, anchor-fit map beating the best unfit random map by 0.04 on 144 points is weak evidence that the orthogonal structure is special; the authors concede the wide tail 'tempers how surprising the point recovery is,' but the abstract still lists 'exceeds a random-rotation null' as one of three core findings. The hedge does not cover the abstract's use of the same claim as load-bearing.",
+    "suggested_fix": "Replace the mean-and-interval null comparison with the fraction of random rotations whose AUC >= proc_auc (an empirical p-value), and report it for the headline pair; if that p-value is not small, drop 'exceeds a random-rotation null' from the abstract's enumerated findings or restate it as 'the orthogonal map is no better than the best chance rotation on a near-separable target.'"
+   }
+  ]
+ },
+ "not_checked": [
+  "sensitivity to PCA dimensionality k (fixed at 30)",
+  "base (non-instruct) models",
+  "prompts other than the commit prompt",
+  "scales beyond 7-8B",
+  "unsupervised or single-shared-rotation alignment",
+  "synthetic-source null with known true direction",
+  "token-distribution-space Procrustes (the medium of the originally documented collapse)",
+  "whether the readout artifact is the unembedding projection specifically"
+ ]
+}

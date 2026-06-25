@@ -1,0 +1,13 @@
+model,layer,src_domain,tgt_domain,cos_raw,cos_proc
+qwen2.5-7b-instruct,25,arithmetic,capitals,-0.002113,0.997475
+qwen2.5-7b-instruct,25,arithmetic,currency,0.014258,0.982367
+qwen2.5-7b-instruct,25,arithmetic,language,0.023880,0.986267
+qwen2.5-7b-instruct,25,capitals,arithmetic,-0.001869,0.991897
+qwen2.5-7b-instruct,25,capitals,currency,0.115241,0.965476
+qwen2.5-7b-instruct,25,capitals,language,0.069066,0.964073
+qwen2.5-7b-instruct,25,currency,arithmetic,0.014984,0.992946
+qwen2.5-7b-instruct,25,currency,capitals,0.113850,0.992077
+qwen2.5-7b-instruct,25,currency,language,0.125798,0.963070
+qwen2.5-7b-instruct,25,language,arithmetic,0.023943,0.991837
+qwen2.5-7b-instruct,25,language,capitals,0.067955,0.992148
+qwen2.5-7b-instruct,25,language,currency,0.125312,0.966923

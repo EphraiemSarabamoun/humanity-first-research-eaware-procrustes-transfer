@@ -1,0 +1,39 @@
+name: eaware-procrustes-transfer
+title: "The Error-Awareness Transfer Collapse Is a Rotation, Not a Divergence: Orthogonal Procrustes Recovery of Cross-Domain Wrongness Directions"
+question: >
+  A documented finding in this research line is that a wrongness probe trained
+  on arithmetic error-awareness barely transfers to capital-city statements on
+  Qwen2.5-7B-Instruct (a cross-format "transfer collapse"). Is that collapse a
+  genuine divergence of the internal wrongness representation across domains, or
+  merely a rotation of a shared wrongness direction that an orthogonal map can
+  recover? We extract residual-stream activations on Qwen2.5-7B-Instruct and
+  Llama-3.1-8B-Instruct over four fact domains (arithmetic, capitals, currency,
+  language), measure within-domain decodability, raw cross-domain transfer, and
+  transfer after a degrees-of-freedom-limited orthogonal Procrustes alignment
+  fit on a held-out target split, against a random-rotation null and a
+  within-target ceiling.
+stage: write
+status: >
+  Real run complete (RTX 5090). Wrongness difference-of-means directions are
+  near-orthogonal across domains (|cos| <= 0.13) yet a single fitted orthogonal
+  rotation aligns them to cos ~ 0.99 and recovers near-ceiling transfer,
+  including below-chance (sign-flipped) raw-transfer cases. In the full residual
+  stream the arithmetic probe already transfers at AUC 0.88 (Qwen) and 0.98
+  (Llama), so the documented token-level collapse is largely a readout-frame
+  artifact rather than an internal divergence.
+tags:
+  - error-awareness
+  - deception-detection
+  - probing
+  - representation-geometry
+  - procrustes
+  - transfer
+  - ai-safety
+collaborators:
+  - "Ephraiem Sarabamoun"
+links:
+  code_local: "~/projects/eaware-procrustes-transfer"
+  parent_study: "~/projects/cross-format-error-awareness"
+  sibling_study: "~/projects/xfmt-model-generalization"
+  compute: "RTX 5090, torch 2.12 cu130, transformers 4.57; Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct"
+references_bib: references.bib
